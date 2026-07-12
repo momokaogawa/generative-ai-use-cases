@@ -22,6 +22,7 @@ import NotFound from './pages/NotFound';
 import RagPage from './pages/RagPage';
 import RagKnowledgeBasePage from './pages/RagKnowledgeBasePage';
 import WebContent from './pages/WebContent';
+import WebSearchChatPage from './pages/WebSearchChatPage';
 import GenerateImagePage from './pages/GenerateImagePage';
 import GenerateVideoPage from './pages/GenerateVideoPage';
 import OptimizePromptPage from './pages/OptimizePromptPage';
@@ -135,6 +136,18 @@ const routes: RouteObject[] = [
     ? {
         path: '/web-content',
         element: <WebContent />,
+      }
+    : null,
+  enabled('webSearchChat')
+    ? {
+        path: '/web-search-chat',
+        element: <WebSearchChatPage />,
+      }
+    : null,
+  enabled('webSearchChat')
+    ? {
+        path: '/web-search-chat/:chatId',
+        element: <WebSearchChatPage />,
       }
     : null,
   imageGenModelIds.length > 0 && enabled('image')

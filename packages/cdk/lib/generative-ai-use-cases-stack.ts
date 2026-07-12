@@ -249,6 +249,8 @@ export class GenerativeAiUseCasesStack extends Stack {
       // IP restrictions
       allowedIpV4AddressRanges: params.allowedIpV4AddressRanges ?? undefined,
       allowedIpV6AddressRanges: params.allowedIpV6AddressRanges ?? undefined,
+      // Web Search Chat
+      webSearchApiKey: params.webSearchApiKey,
       // Additional S3 buckets (AgentCore FileBucket)
       additionalS3Buckets: [
         ...(props.agentCoreStack?.fileBucket

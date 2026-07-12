@@ -87,6 +87,8 @@ export interface BackendApiProps {
   readonly additionalS3Buckets?: Bucket[];
   // CORS
   readonly webUrl?: string;
+  // Web Search Chat
+  readonly webSearchApiKey?: string | null;
 }
 
 export class Api extends Construct {
@@ -257,6 +259,8 @@ export class Api extends Construct {
           : {}),
         // CORS allowed origins
         ALLOWED_ORIGINS: props.webUrl || '*',
+        // Web Search Chat
+        WEB_SEARCH_API_KEY: props.webSearchApiKey ?? '',
       },
       vpc,
       securityGroups,

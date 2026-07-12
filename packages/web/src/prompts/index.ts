@@ -52,6 +52,19 @@ export type RagParams = {
   referenceItems?: RetrieveResultItem[];
 };
 
+export type WebSearchResultItem = {
+  title: string;
+  url: string;
+  snippet: string;
+  publishedDate?: string;
+};
+
+export type WebSearchParams = {
+  promptType: 'GENERATE_QUERY' | 'SYSTEM_CONTEXT';
+  searchQueries?: string[];
+  searchResults?: WebSearchResultItem[];
+};
+
 export type VideoAnalyzerParams = {
   content: string;
 };
@@ -108,6 +121,7 @@ export interface Prompter {
   translatePrompt(params: TranslateParams): string;
   webContentPrompt(params: WebContentParams): string;
   ragPrompt(params: RagParams): string;
+  webSearchPrompt(params: WebSearchParams): string;
   videoAnalyzerPrompt(params: VideoAnalyzerParams): string;
   setTitlePrompt(params: SetTitleParams): string;
   promptList(t: TFunction): PromptList;

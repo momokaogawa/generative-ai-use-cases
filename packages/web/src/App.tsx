@@ -236,6 +236,14 @@ const App: React.FC = () => {
           display: 'usecase' as const,
         }
       : null,
+    enabled('webSearchChat')
+      ? {
+          label: t('navigation.webSearchChat'),
+          to: '/web-search-chat',
+          icon: <PiGlobe />,
+          display: 'usecase' as const,
+        }
+      : null,
     imageGenModelIds.length > 0 && enabled('image')
       ? {
           label: t('navigation.imageGeneration'),

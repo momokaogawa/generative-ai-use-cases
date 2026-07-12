@@ -178,6 +178,10 @@ const LandingPage: React.FC = () => {
     navigate(`/web-content?${queryString.stringify(params)}`);
   };
 
+  const demoWebSearchChat = () => {
+    navigate(`/web-search-chat`);
+  };
+
   const demoGenerateImage = () => {
     const params: GenerateImagePageQueryParams = {
       content: t('landing.demo.image.content'),
@@ -442,6 +446,14 @@ const LandingPage: React.FC = () => {
             onClickDemo={demoWebContent}
             icon={<PiGlobe />}
             description={t('landing.use_cases.web_content.description')}
+          />
+        )}
+        {enabled('webSearchChat') && (
+          <CardDemo
+            label={t('landing.use_cases.web_search_chat.title')}
+            onClickDemo={demoWebSearchChat}
+            icon={<PiGlobe />}
+            description={t('landing.use_cases.web_search_chat.description')}
           />
         )}
         {imageGenModelIds.length > 0 && enabled('image') && (

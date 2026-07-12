@@ -807,6 +807,12 @@ landing:
         information and format it into a coherent text. The extracted content
         can be used in other use cases such as summarization and translation.
       title: Web Content Extraction
+    web_search_chat:
+      description: >-
+        An AI chat feature powered by web search results. Ideal for getting
+        the latest information and fact-checking. The AI automatically
+        searches the web and answers based on the search results.
+      title: Web Search Chat
     writer:
       description: >-
         A tool for writing assistance, text refinement, and proofreading. You
@@ -943,6 +949,7 @@ navigation:
   videoGeneration: Video Generation
   voiceChat: Voice Chat
   webContentExtraction: Web Content Extraction
+  webSearchChat: Web Search Chat
   writing: Writing
 notfound:
   title: Not Found
@@ -1524,6 +1531,12 @@ voiceChat:
   im_listening: I'm listening...
   start: Start new session
   title: Voice Chat
+webSearchChat:
+  errorSearch: Web search failed, so no evidence could be provided.
+  noResults: No search results found. Please try rephrasing your question.
+  references: References
+  searching: Searching the web...
+  title: Web Search Chat
 webcontent:
   additional_context: Additional context
   additional_context_placeholder: You can enter additional points to consider (e.g., summarize)

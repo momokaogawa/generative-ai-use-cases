@@ -211,6 +211,21 @@ export type WebTextResponse = {
   text: string;
 };
 
+export type WebSearchRequest = {
+  query: string;
+};
+
+export type WebSearchResult = {
+  title: string;
+  url: string;
+  snippet: string;
+  publishedDate?: string;
+};
+
+export type WebSearchResponse = {
+  results: WebSearchResult[];
+};
+
 export type CreateShareIdResponse = {
   shareId: ShareId;
   userIdAndChatId: UserIdAndChatId;

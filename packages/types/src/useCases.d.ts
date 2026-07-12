@@ -4,6 +4,7 @@ export type HiddenUseCases = {
   writer?: boolean;
   translate?: boolean;
   webContent?: boolean;
+  webSearchChat?: boolean;
   image?: boolean;
   video?: boolean;
   videoAnalyzer?: boolean;

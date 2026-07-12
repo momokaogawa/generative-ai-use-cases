@@ -59,6 +59,7 @@
     "searchAgentEnabled": false,
     "searchEngine": "Brave",
     "searchApiKey": "",
+    "webSearchApiKey": "",
     "agents": [],
     "inlineAgents": false,
     "mcpEnabled": false,
