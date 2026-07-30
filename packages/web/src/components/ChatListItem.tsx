@@ -111,7 +111,10 @@ const ChatListItem: React.FC<Props> = (props) => {
           props.active && 'bg-aws-sky'
         }
           ${props.className}`}
-        to={`/chat/${chatId}`}>
+        // Route back to the page the chat was originally created on (e.g. /web-search-chat)
+        // instead of always the normal chat page, so feature-specific behavior
+        // (web search, etc.) keeps working when resuming from history.
+        to={`${props.chat.usecase || '/chat'}/${chatId}`}>
         <div
           className={`flex h-8 max-h-5 w-full justify-start overflow-hidden`}>
           <div className="mr-2 ">
