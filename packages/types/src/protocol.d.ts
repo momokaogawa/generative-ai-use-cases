@@ -118,6 +118,10 @@ export type PredictTitleRequest = {
   chat: Chat;
   prompt: string;
   id: string;
+  // The use-case page the chat was created on (e.g. /web-search-chat), so it
+  // can be persisted on the Chat record and used to route back to the right
+  // page when resuming from history.
+  usecase?: string;
 };
 
 export type PredictTitleResponse = string;

@@ -236,11 +236,17 @@ const App: React.FC = () => {
           display: 'usecase' as const,
         }
       : null,
+    // if webSearchChat is enabled, use this item to show in menu
+    // if not, null
     enabled('webSearchChat')
       ? {
+        // variable that shown to menu
           label: t('navigation.webSearchChat'),
+          // variable that used to navigate to the page
           to: '/web-search-chat',
+          // earth icon to shown in menu
           icon: <PiGlobe />,
+          // treat it as a string usecase, not as a general string
           display: 'usecase' as const,
         }
       : null,
@@ -292,6 +298,7 @@ const App: React.FC = () => {
           display: 'tool' as const,
         }
       : null,
+  // same technique as above, remove nulls from the list    
   ].flatMap((i) => (i !== null ? [i] : []));
 
   const label = useMemo(() => {
@@ -362,6 +369,8 @@ const App: React.FC = () => {
           className={`fixed -left-64 top-0 z-50 transition-all lg:left-0 lg:z-0 ${
             isOpenDrawer ? 'left-0' : '-left-64'
           }`}>
+          {/* drawer component to show the menu items */}
+          {/* component that shows on side menu */}
           <Drawer items={items} />
         </div>
 

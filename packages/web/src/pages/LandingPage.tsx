@@ -178,6 +178,8 @@ const LandingPage: React.FC = () => {
     navigate(`/web-content?${queryString.stringify(params)}`);
   };
 
+  //function to move to websearch chat
+  // if it is clicked, on orginal page, move to websearchchat
   const demoWebSearchChat = () => {
     navigate(`/web-search-chat`);
   };
@@ -448,11 +450,16 @@ const LandingPage: React.FC = () => {
             description={t('landing.use_cases.web_content.description')}
           />
         )}
+        {/* if web search chat is valid, show card on menu */}
         {enabled('webSearchChat') && (
           <CardDemo
+          // title of the card
             label={t('landing.use_cases.web_search_chat.title')}
+            // process when button on top page is clicked
             onClickDemo={demoWebSearchChat}
+            // icon
             icon={<PiGlobe />}
+            // description
             description={t('landing.use_cases.web_search_chat.description')}
           />
         )}

@@ -307,8 +307,11 @@ ${params
 `;
     }
   },
+  // param for which prompt to use, and the content of the prompt
+  // prompt will be included in the request to the API, and the API will use it to generate a response
   webSearchPrompt(params: WebSearchParams): string {
     if (params.promptType === 'GENERATE_QUERY') {
+      // 1st prompt based on the user's input and previous queries
       return `You are an AI assistant that generates a search query for a web search engine.
 Please generate a query following the <Query generation steps></Query generation steps>.
 
@@ -328,6 +331,7 @@ ${params.searchQueries!.map((q) => `* ${q}`).join('\n')}
 </Query history>
 `;
     } else {
+      // 2nd prompt based on the search results and the user's input
       return `You are an AI assistant that answers questions for users based on web search results.
 Please follow the steps below to answer the user's question. Do not do anything else.
 
@@ -348,6 +352,7 @@ Please follow the steps below to answer the user's question. Do not do anything 
 <Search results>
 [
 ${params
+  // .searchResults! has the search results from the web search Tavily API title, snippet, url, publishedDate
   .searchResults!.map((item, idx) => {
     return `${JSON.stringify({
       SourceId: idx,
@@ -355,6 +360,7 @@ ${params
       Snippet: item.snippet,
     })}`;
   })
+  // wrap the search results in a JSON array
   .join(',\n')}
 ]
 </Search results>
