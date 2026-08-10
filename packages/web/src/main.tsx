@@ -22,6 +22,8 @@ import NotFound from './pages/NotFound';
 import RagPage from './pages/RagPage';
 import RagKnowledgeBasePage from './pages/RagKnowledgeBasePage';
 import WebContent from './pages/WebContent';
+// import WebSearchChatPage from './pages/WebSearchChatPage
+import WebSearchChatPage from './pages/WebSearchChatPage';
 import GenerateImagePage from './pages/GenerateImagePage';
 import GenerateVideoPage from './pages/GenerateVideoPage';
 import OptimizePromptPage from './pages/OptimizePromptPage';
@@ -57,6 +59,8 @@ const ragKnowledgeBaseEnabled: boolean =
 const samlAuthEnabled: boolean =
   import.meta.env.VITE_APP_SAMLAUTH_ENABLED === 'true';
 const agentEnabled: boolean = import.meta.env.VITE_APP_AGENT_ENABLED === 'true';
+const webSearchApiKeyConfigured: boolean =
+  import.meta.env.VITE_APP_WEB_SEARCH_API_KEY_CONFIGURED === 'true';
 const mcpEnabled: boolean = import.meta.env.VITE_APP_MCP_ENABLED === 'true';
 const agentCoreEnabled: boolean =
   import.meta.env.VITE_APP_AGENT_CORE_ENABLED === 'true';
@@ -135,6 +139,22 @@ const routes: RouteObject[] = [
     ? {
         path: '/web-content',
         element: <WebContent />,
+      }
+    : null,
+    // if webSearchChat is enabled, add the route for the WebSearchChatPage
+    // for new chat
+  webSearchApiKeyConfigured && enabled('webSearchChat')
+    ? {
+        path: '/web-search-chat',
+        element: <WebSearchChatPage />,
+      }
+    : null,
+    // for existing chat with chatId
+  webSearchApiKeyConfigured && enabled('webSearchChat')
+    ? {
+      // : shows it is a parameter
+        path: '/web-search-chat/:chatId',
+        element: <WebSearchChatPage />,
       }
     : null,
   imageGenModelIds.length > 0 && enabled('image')
@@ -257,6 +277,7 @@ const routes: RouteObject[] = [
     path: '*',
     element: <NotFound />,
   },
+  // Keep the item if it's not null, otherwise drop it (flatMap removes nulls　from the list of routes/menu items for disabled features)
 ].flatMap((r) => (r !== null ? [r] : []));
 
 const useCaseBuilderRoutes: RouteObject[] = [
@@ -290,6 +311,7 @@ const useCaseBuilderRoutes: RouteObject[] = [
   },
 ].flatMap((r) => (r !== null ? [r] : []));
 
+// function to create attatched URL and browser. React Router 
 const router = createBrowserRouter([
   {
     path: '/',
@@ -302,6 +324,7 @@ const router = createBrowserRouter([
         <App />
       </AuthWithUserpool>
     ),
+    // give routes to app content
     children: routes,
   },
   ...(useCaseBuilderEnabled
@@ -328,6 +351,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     {/* eslint-disable-next-line @shopify/jsx-no-hardcoded-content */}
     <React.Suspense fallback={<div>Loading...</div>}>
       <Authenticator.Provider>
+        {/* show the router provider to the app, which is the main entry point of the app */}
         <RouterProvider router={router} />
         <Toaster />
       </Authenticator.Provider>

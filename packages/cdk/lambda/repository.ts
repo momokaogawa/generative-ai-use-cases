@@ -384,7 +384,8 @@ export const batchCreateMessages = async (
 export const setChatTitle = async (
   id: string,
   createdDate: string,
-  title: string
+  title: string,
+  usecase?: string
 ) => {
   const res = await dynamoDbDocument.send(
     new UpdateCommand({
@@ -393,10 +394,14 @@ export const setChatTitle = async (
         id: id,
         createdDate: createdDate,
       },
-      UpdateExpression: 'set title = :title',
-      ExpressionAttributeValues: {
-        ':title': title,
-      },
+      // Only overwrite usecase when one was actually provided, so chats
+      // created before this field existed don't get clobbered with ''.
+      UpdateExpression: usecase
+        ? 'set title = :title, usecase = :usecase'
+        : 'set title = :title',
+      ExpressionAttributeValues: usecase
+        ? { ':title': title, ':usecase': usecase }
+        : { ':title': title },
       ReturnValues: 'ALL_NEW',
     })
   );

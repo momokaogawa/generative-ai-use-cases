@@ -138,6 +138,8 @@ const baseStackInputSchema = z.object({
   searchAgentEnabled: z.boolean().default(false),
   searchApiKey: z.string().nullish(),
   searchEngine: z.enum(['Brave', 'Tavily']).default('Brave'),
+  // Web Search Chat (independent from the Agent search tool above)
+  webSearchApiKey: z.string().nullish(),
   agents: z
     .array(
       z.object({

@@ -43,6 +43,8 @@ const ragEnabled: boolean = import.meta.env.VITE_APP_RAG_ENABLED === 'true';
 const ragKnowledgeBaseEnabled: boolean =
   import.meta.env.VITE_APP_RAG_KNOWLEDGE_BASE_ENABLED === 'true';
 const agentEnabled: boolean = import.meta.env.VITE_APP_AGENT_ENABLED === 'true';
+const webSearchApiKeyConfigured: boolean =
+  import.meta.env.VITE_APP_WEB_SEARCH_API_KEY_CONFIGURED === 'true';
 const inlineAgents: boolean = import.meta.env.VITE_APP_INLINE_AGENTS === 'true';
 const mcpEnabled: boolean = import.meta.env.VITE_APP_MCP_ENABLED === 'true';
 const agentCoreEnabled: boolean =
@@ -236,6 +238,20 @@ const App: React.FC = () => {
           display: 'usecase' as const,
         }
       : null,
+    // if webSearchChat is enabled AND a Tavily API key is actually
+    // configured, use this item to show in menu; if not, null
+    webSearchApiKeyConfigured && enabled('webSearchChat')
+      ? {
+        // variable that shown to menu
+          label: t('navigation.webSearchChat'),
+          // variable that used to navigate to the page
+          to: '/web-search-chat',
+          // earth icon to shown in menu
+          icon: <PiGlobe />,
+          // treat it as a string usecase, not as a general string
+          display: 'usecase' as const,
+        }
+      : null,
     imageGenModelIds.length > 0 && enabled('image')
       ? {
           label: t('navigation.imageGeneration'),
@@ -284,6 +300,7 @@ const App: React.FC = () => {
           display: 'tool' as const,
         }
       : null,
+  // same technique as above, remove nulls from the list    
   ].flatMap((i) => (i !== null ? [i] : []));
 
   const label = useMemo(() => {
@@ -354,6 +371,8 @@ const App: React.FC = () => {
           className={`fixed -left-64 top-0 z-50 transition-all lg:left-0 lg:z-0 ${
             isOpenDrawer ? 'left-0' : '-left-64'
           }`}>
+          {/* drawer component to show the menu items */}
+          {/* component that shows on side menu */}
           <Drawer items={items} />
         </div>
 

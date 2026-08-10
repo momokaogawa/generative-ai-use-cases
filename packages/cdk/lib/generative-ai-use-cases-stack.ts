@@ -249,6 +249,8 @@ export class GenerativeAiUseCasesStack extends Stack {
       // IP restrictions
       allowedIpV4AddressRanges: params.allowedIpV4AddressRanges ?? undefined,
       allowedIpV6AddressRanges: params.allowedIpV6AddressRanges ?? undefined,
+      // Web Search Chat
+      webSearchApiKey: params.webSearchApiKey,
       // Additional S3 buckets (AgentCore FileBucket)
       additionalS3Buckets: [
         ...(props.agentCoreStack?.fileBucket
@@ -341,6 +343,7 @@ export class GenerativeAiUseCasesStack extends Stack {
       ragEnabled: params.ragEnabled,
       ragKnowledgeBaseEnabled: params.ragKnowledgeBaseEnabled,
       agentEnabled: params.agentEnabled || params.agents.length > 0,
+      webSearchApiKeyConfigured: !!params.webSearchApiKey,
       flows: params.flows,
       flowStreamFunctionArn: api.invokeFlowFunction.functionArn,
       optimizePromptFunctionArn: api.optimizePromptFunction.functionArn,
@@ -477,6 +480,13 @@ export class GenerativeAiUseCasesStack extends Stack {
 
     new CfnOutput(this, 'AgentEnabled', {
       value: (params.agentEnabled || params.agents.length > 0).toString(),
+    });
+
+    // Whether a real Tavily API key was supplied, so the frontend can hide
+    // the Web Search Chat menu entry instead of showing a feature that will
+    // always fail with a missing-API-key error.
+    new CfnOutput(this, 'WebSearchApiKeyConfigured', {
+      value: (!!params.webSearchApiKey).toString(),
     });
 
     new CfnOutput(this, 'SelfSignUpEnabled', {

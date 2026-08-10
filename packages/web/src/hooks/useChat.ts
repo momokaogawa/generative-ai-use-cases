@@ -30,6 +30,14 @@ import useFileApi from './useFileApi';
 
 type GenerationMode = 'normal' | 'continue' | 'retry' | 'edit';
 
+// Derive the use-case identifier (e.g. /web-search-chat) from a page's
+// pathname (e.g. /web-search-chat or /web-search-chat/:chatId), by keeping
+// only the first path segment.
+const extractUsecase = (id: string): string => {
+  const match = id.match(/([^/]+)/);
+  return match ? '/' + match[1] : id;
+};
+
 const useChatState = create<{
   chats: {
     [id: string]: {
@@ -234,6 +242,9 @@ const useChatState = create<{
         messages: omitUnusedMessageProperties(get().chats[id].messages),
       }),
       id: '/title',
+      // Persist which use-case page this chat belongs to, so history can
+      // route back to the right page (e.g. /web-search-chat) later.
+      usecase: extractUsecase(id),
     });
     setTitle(id, title);
   };
@@ -270,12 +281,7 @@ const useChatState = create<{
         for (const m of draft[id].messages) {
           if (!m.messageId) {
             m.messageId = uuid();
-            const match = id.match(/([^/]+)/);
-            if (match) {
-              m.usecase = '/' + match[1];
-            } else {
-              m.usecase = id;
-            }
+            m.usecase = extractUsecase(id);
             // If the reference is cut off, an error will occur, so clone it
             toBeRecordedMessages.push(
               JSON.parse(JSON.stringify(m)) as ToBeRecordedMessage

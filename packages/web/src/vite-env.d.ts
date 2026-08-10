@@ -10,6 +10,7 @@ interface ImportMetaEnv {
   readonly VITE_APP_RAG_ENABLED: string;
   readonly VITE_APP_RAG_KNOWLEDGE_BASE_ENABLED: string;
   readonly VITE_APP_AGENT_ENABLED: string;
+  readonly VITE_APP_WEB_SEARCH_API_KEY_CONFIGURED: string;
   readonly VITE_APP_FLOW_STREAM_FUNCTION_ARN: string;
   readonly VITE_APP_FLOWS: string;
   readonly VITE_APP_SELF_SIGN_UP_ENABLED: string;

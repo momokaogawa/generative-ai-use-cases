@@ -658,6 +658,10 @@ landing:
         ブログやドキュメントなどの Web コンテンツを抽出します。LLM
         によって不要な情報はそぎ落とし、成立した文章として整形します。抽出したコンテンツは要約、翻訳などの別のユースケースで利用できます。
       title: Web コンテンツ抽出
+    web_search_chat:
+      description: >-
+        Web検索結果を活用したAIチャット機能です。最新情報の取得やファクトチェックに最適です。AIが自動的にWeb検索を行い、検索結果に基づいて回答します。
+      title: Web検索チャット
     writer:
       description: ライティングの支援、文章の推敲、校閲を行うツールです。AI の支援を得ながら効率的に執筆することができます。
       title: 執筆
@@ -789,6 +793,7 @@ navigation:
   videoGeneration: 動画生成
   voiceChat: 音声チャット
   webContentExtraction: Web コンテンツ抽出
+  webSearchChat: Web検索チャット
   writing: 執筆
 notfound:
   title: ページが見つかりません
@@ -1256,6 +1261,12 @@ voiceChat:
   im_listening: 発言してください
   start: セッションを始める
   title: 音声チャット
+webSearchChat:
+  errorSearch: 検索に失敗したため、根拠を提示できません。
+  noResults: 検索結果が見つかりませんでした。質問の表現を変えてみてください。
+  references: 参考文献
+  searching: Web検索中...
+  title: Web検索チャット
 webcontent:
   additional_context: 追加コンテキスト
   additional_context_placeholder: '追加で考慮してほしい点を入力することができます（例: 要約して）'
