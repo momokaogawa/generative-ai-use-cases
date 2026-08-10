@@ -49,6 +49,8 @@ const ragEnabled: boolean = import.meta.env.VITE_APP_RAG_ENABLED === 'true';
 const ragKnowledgeBaseEnabled: boolean =
   import.meta.env.VITE_APP_RAG_KNOWLEDGE_BASE_ENABLED === 'true';
 const agentEnabled: boolean = import.meta.env.VITE_APP_AGENT_ENABLED === 'true';
+const webSearchApiKeyConfigured: boolean =
+  import.meta.env.VITE_APP_WEB_SEARCH_API_KEY_CONFIGURED === 'true';
 const agentCoreEnabled: boolean =
   import.meta.env.VITE_APP_AGENT_CORE_ENABLED === 'true';
 const inlineAgents: boolean = import.meta.env.VITE_APP_INLINE_AGENTS === 'true';
@@ -450,8 +452,8 @@ const LandingPage: React.FC = () => {
             description={t('landing.use_cases.web_content.description')}
           />
         )}
-        {/* if web search chat is valid, show card on menu */}
-        {enabled('webSearchChat') && (
+        {/* if web search chat is enabled AND a Tavily API key is actually configured, show card on menu */}
+        {webSearchApiKeyConfigured && enabled('webSearchChat') && (
           <CardDemo
           // title of the card
             label={t('landing.use_cases.web_search_chat.title')}

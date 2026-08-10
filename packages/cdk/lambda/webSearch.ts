@@ -14,9 +14,12 @@ export type WebSearchResult = {
 
 const TAVILY_SEARCH_URL = 'https://api.tavily.com/search';
 
+// Note: CORS is handled centrally by the Express app's cors() middleware
+// (see api/index.ts), which enforces ALLOWED_ORIGINS. Do not set
+// Access-Control-Allow-Origin here — it would override that restriction
+// with a wildcard for this route.
 const commonHeaders = {
   'Content-Type': 'application/json',
-  'Access-Control-Allow-Origin': '*',
 };
 
 // Calls the Tavily Web Search API and reshapes the results into an easier-to-use form

@@ -481,6 +481,13 @@ export class GenerativeAiUseCasesStack extends Stack {
       value: (params.agentEnabled || params.agents.length > 0).toString(),
     });
 
+    // Whether a real Tavily API key was supplied, so the frontend can hide
+    // the Web Search Chat menu entry instead of showing a feature that will
+    // always fail with a missing-API-key error.
+    new CfnOutput(this, 'WebSearchApiKeyConfigured', {
+      value: (!!params.webSearchApiKey).toString(),
+    });
+
     new CfnOutput(this, 'SelfSignUpEnabled', {
       value: params.selfSignUpEnabled.toString(),
     });

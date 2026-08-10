@@ -5495,6 +5495,9 @@ exports[`GenerativeAiUseCases matches the snapshot (closed network mode) 6`] = `
     "VideoGenerateModelIds": {
       "Value": "[{"modelId":"amazon.nova-reel-v1:0","region":"us-east-1"}]",
     },
+    "WebSearchApiKeyConfigured": {
+      "Value": "false",
+    },
     "WebUrl": {
       "Value": {
         "Fn::GetAtt": [
@@ -6129,6 +6132,7 @@ exports[`GenerativeAiUseCases matches the snapshot (closed network mode) 6`] = `
               ],
             },
             "VIDEO_GENERATION_MODEL_IDS": "[{"modelId":"amazon.nova-reel-v1:0","region":"us-east-1"}]",
+            "WEB_SEARCH_API_KEY": "",
           },
         },
         "Handler": "run.sh",
@@ -19358,6 +19362,9 @@ exports[`GenerativeAiUseCases matches the snapshot 6`] = `
     "VideoGenerateModelIds": {
       "Value": "[{"modelId":"amazon.nova-reel-v1:0","region":"us-east-1"}]",
     },
+    "WebSearchApiKeyConfigured": {
+      "Value": "false",
+    },
     "WebUrl": {
       "Value": {
         "Fn::Join": [
@@ -19964,6 +19971,7 @@ exports[`GenerativeAiUseCases matches the snapshot 6`] = `
               ],
             },
             "VIDEO_GENERATION_MODEL_IDS": "[{"modelId":"amazon.nova-reel-v1:0","region":"us-east-1"}]",
+            "WEB_SEARCH_API_KEY": "",
           },
         },
         "Handler": "run.sh",

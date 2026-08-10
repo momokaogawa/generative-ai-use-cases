@@ -43,6 +43,8 @@ const ragEnabled: boolean = import.meta.env.VITE_APP_RAG_ENABLED === 'true';
 const ragKnowledgeBaseEnabled: boolean =
   import.meta.env.VITE_APP_RAG_KNOWLEDGE_BASE_ENABLED === 'true';
 const agentEnabled: boolean = import.meta.env.VITE_APP_AGENT_ENABLED === 'true';
+const webSearchApiKeyConfigured: boolean =
+  import.meta.env.VITE_APP_WEB_SEARCH_API_KEY_CONFIGURED === 'true';
 const inlineAgents: boolean = import.meta.env.VITE_APP_INLINE_AGENTS === 'true';
 const mcpEnabled: boolean = import.meta.env.VITE_APP_MCP_ENABLED === 'true';
 const agentCoreEnabled: boolean =
@@ -236,9 +238,9 @@ const App: React.FC = () => {
           display: 'usecase' as const,
         }
       : null,
-    // if webSearchChat is enabled, use this item to show in menu
-    // if not, null
-    enabled('webSearchChat')
+    // if webSearchChat is enabled AND a Tavily API key is actually
+    // configured, use this item to show in menu; if not, null
+    webSearchApiKeyConfigured && enabled('webSearchChat')
       ? {
         // variable that shown to menu
           label: t('navigation.webSearchChat'),
