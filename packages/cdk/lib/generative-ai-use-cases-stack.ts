@@ -343,6 +343,7 @@ export class GenerativeAiUseCasesStack extends Stack {
       ragEnabled: params.ragEnabled,
       ragKnowledgeBaseEnabled: params.ragKnowledgeBaseEnabled,
       agentEnabled: params.agentEnabled || params.agents.length > 0,
+      webSearchApiKeyConfigured: !!params.webSearchApiKey,
       flows: params.flows,
       flowStreamFunctionArn: api.invokeFlowFunction.functionArn,
       optimizePromptFunctionArn: api.optimizePromptFunction.functionArn,
